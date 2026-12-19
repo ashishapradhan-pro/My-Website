@@ -1,0 +1,121 @@
+@import "tailwindcss";
+
+@theme {
+  --font-heading: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --color-navy: #0e1e3a;
+  --color-navy-dark: #081224;
+  --color-navy-light: #172d54;
+  --color-cool-white: #f2f5fa;
+  --color-sky-brand: #8fd3ff;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-body);
+    background-color: #f2f5fa;
+    color: #0e1e3a;
+    scroll-behavior: smooth;
+    overflow-x: clip;
+  }
+
+  body {
+    overflow-x: clip;
+    background-color: #f2f5fa;
+    color: #0e1e3a;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-heading);
+    text-wrap: balance;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+/* Custom range slider styled in deep navy on light cards */
+input[type="range"].dd-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 8px;
+  border-radius: 9999px;
+  background: rgba(14, 30, 58, 0.14);
+  outline: none;
+  cursor: pointer;
+}
+
+input[type="range"].dd-slider:focus-visible {
+  box-shadow: 0 0 0 3px #8fd3ff;
+}
+
+input[type="range"].dd-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 9999px;
+  background: #0e1e3a;
+  border: 4px solid #8fd3ff;
+  box-shadow: 0 2px 8px rgba(14, 30, 58, 0.25);
+  transition: transform 160ms ease;
+}
+
+input[type="range"].dd-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.1);
+}
+
+input[type="range"].dd-slider::-moz-range-thumb {
+  width: 24px;
+  height: 24px;
+  border-radius: 9999px;
+  background: #0e1e3a;
+  border: 4px solid #8fd3ff;
+  box-shadow: 0 2px 8px rgba(14, 30, 58, 0.25);
+  transition: transform 160ms ease;
+}
+
+/* Smooth infinite marquee powered by CSS compositor transforms */
+@keyframes dd-marquee-left {
+  from {
+    transform: translate3d(0%, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes dd-marquee-right {
+  from {
+    transform: translate3d(-50%, 0, 0);
+  }
+  to {
+    transform: translate3d(0%, 0, 0);
+  }
+}
+
+.dd-marquee-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+}
+
+.dd-marquee-left {
+  animation: dd-marquee-left 34s linear infinite;
+}
+
+.dd-marquee-right {
+  animation: dd-marquee-right 38s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dd-marquee-left,
+  .dd-marquee-right {
+    animation: none !important;
+    transform: translate3d(0, 0, 0) !important;
+  }
+}
